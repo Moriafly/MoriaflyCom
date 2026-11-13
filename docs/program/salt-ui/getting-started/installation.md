@@ -1,6 +1,6 @@
 # 安装与接入
 
-Salt UI 基于 Compose Multiplatform。先在已有的 Compose 项目中添加依赖，再使用 `SaltTheme` 包裹界面。组件、主题和材质均从这个入口继续接入。
+SaltUI 基于 Compose Multiplatform。先在已有的 Compose 项目中添加依赖，再使用 `SaltTheme` 包裹界面。组件、主题和材质均从这个入口继续接入。
 
 ## 添加依赖 {#dependencies}
 
@@ -48,7 +48,7 @@ fun App() {
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = "你好，Salt UI")
+            Text(text = "你好，SaltUI")
         }
     }
 }
@@ -58,7 +58,7 @@ fun App() {
 
 ## 与 Material / Material 3 共存 {#compose-material}
 
-Salt UI 可以与其他 Compose 组件库共存，但各自的主题并不自动互通。在 Salt UI 界面中，使用 Salt UI 的 `Text` 和 `Icon`，使基础内容读取 SaltTheme 的颜色与样式：
+SaltUI 可以与其他 Compose 组件库共存，但各自的主题并不自动互通。在 SaltUI 界面中，使用 SaltUI 的 `Text` 和 `Icon`，使基础内容读取 SaltTheme 的颜色与样式：
 
 ```kotlin
 import com.moriafly.salt.ui.Icon
@@ -89,4 +89,5 @@ Core 和 Adaptive Window 各有对应的非稳定 API 标记，见各自文档�
 - [构建页面](/program/salt-ui/screen)：用 BasicScreen 和 ScreenCard 搭建页面。
 - [Item 元项](/program/salt-ui/components/items)：构建设置、输入与选择界面。
 - [材质](/program/salt-ui/foundations/material)：接入壁纸、玻璃、亚克力与静态缓存。
+- [Glass 玻璃效果](/program/salt-ui/foundations/glass)：为按钮和悬浮控件接入玻璃表面。
 - [Sample 源码](https://github.com/Moriafly/SaltUI/tree/main/shared)：查看可运行的共享示例；Android 和 Desktop 启动工程分别位于仓库的 `androidApp` 和 `desktopApp`。

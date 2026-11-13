@@ -23,7 +23,7 @@ class App : SaltApplication()
 
 ## 边到边布局 {#edgetoedge}
 
-Salt UI 提供 `edgeToEdge()` Activity 扩展。按下列顺序在 `super.onCreate` 前调用，再设置 Compose 内容：
+SaltUI 提供 `edgeToEdge()` Activity 扩展。按下列顺序在 `super.onCreate` 前调用，再设置 Compose 内容：
 
 ```kotlin
 import com.moriafly.salt.ui.ext.edgeToEdge
@@ -49,7 +49,7 @@ override fun onCreate(savedInstanceState: Bundle?) {
 
 | API | 用途 |
 | --- | --- |
-| WebView | 基于 Accompanist WebView 调整的封装，参数以 Salt UI 源码为准 |
+| WebView | 基于 Accompanist WebView 调整的封装，参数以 SaltUI 源码为准 |
 | `RomUtil`、`ScreenUtil` | ROM 与屏幕相关的 Android 工具 |
 | `ThreadUtil` / `runOnMainThread` | 主线程执行工具 |
 | `WindowUtil` | Android Window 的系统栏前景配置 |

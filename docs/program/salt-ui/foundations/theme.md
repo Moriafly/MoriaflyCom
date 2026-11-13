@@ -27,6 +27,7 @@ SaltTheme(
 | `shapes` | 形状与圆角 |
 | `material` | 背景材质类型，非稳定 API |
 | `basicScreenStyle` | 页面骨架的默认外观，非稳定 API |
+| `glassEffect` | Glass 表面的默认效果，非稳定 API，见 [Glass 玻璃效果](/program/salt-ui/foundations/glass#theme) |
 
 ## 明暗模式与反馈 {#saltconfigs}
 
@@ -79,7 +80,7 @@ SaltTheme(
 
 ### 从 Material 3 映射颜色 {#material3-colors}
 
-项目已经有 `ColorScheme` 时，可以在应用层定义映射。下面假设项目已有 Material 3 依赖，Salt UI 本身不要求为此额外引入它：
+项目已经有 `ColorScheme` 时，可以在应用层定义映射。下面假设项目已有 Material 3 依赖，SaltUI 本身不要求为此额外引入它：
 
 ```kotlin
 fun ColorScheme.toSaltColors(): SaltColors = SaltColors.defaultLight(

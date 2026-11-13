@@ -2,7 +2,7 @@
 
 使用 `BasicScreen` 管理页面骨架，使用 [Item 元项](/program/salt-ui/components/items) 和 `ScreenCard` 组织内容。背景效果的接入与缓存见[材质](/program/salt-ui/foundations/material)。
 
-Salt UI 提供了一组相互配合的页面构建组件。使用 [BasicScreen](#basicscreen) 搭建页面骨架，使用 [ScreenCard](#screencard) 组织内容分区，使用 [TitleBarButton](#titlebarbutton) 放置标题栏操作，再用 [Cupertino 过渡滚动](#cupertino-scroll)为整个页面带来 iOS 风格的滚动手感。
+SaltUI 提供了一组相互配合的页面构建组件。使用 [BasicScreen](#basicscreen) 搭建页面骨架，使用 [ScreenCard](#screencard) 组织内容分区，使用 [TitleBarButton](#titlebarbutton) 放置标题栏操作，再用 [Cupertino 过渡滚动](#cupertino-scroll)为整个页面带来 iOS 风格的滚动手感。
 
 这些组件属于非稳定 API，使用时需要标注 `@OptIn(UnstableSaltUiApi::class)`。
 
@@ -21,7 +21,7 @@ BasicScreen(
 }
 ```
 
-标题栏的布局、系统状态栏等安全区域的避让、标题栏背后的模糊效果，Salt UI 都会处理好。在移动平台上，标题遵循各平台的原生字重（iOS 上为 Semibold）；在桌面上，标题与副标题横向排列，呈现桌面应用的习惯。
+标题栏的布局、系统状态栏等安全区域的避让、标题栏背后的模糊效果，SaltUI 都会处理好。在移动平台上，标题遵循各平台的原生字重（iOS 上为 Semibold）；在桌面上，标题与副标题横向排列，呈现桌面应用的习惯。
 
 ### 内容区域 {#content-area}
 
@@ -46,7 +46,7 @@ BasicScreen(
 }
 ```
 
-不要把内容直接写在标题栏的高度之内，也不要自行叠加状态栏高度——默认的 `BasicScreenDefaults.ContentPadding` 已经基于安全区域计算完毕。系统还会自动修正 bring-into-view 行为：当列表项或获得焦点的元素需要滚动进入视野时，Salt UI 会让它停在标题栏下方，而不是被标题栏遮住。
+不要把内容直接写在标题栏的高度之内，也不要自行叠加状态栏高度——默认的 `BasicScreenDefaults.ContentPadding` 已经基于安全区域计算完毕。系统还会自动修正 bring-into-view 行为：当列表项或获得焦点的元素需要滚动进入视野时，SaltUI 会让它停在标题栏下方，而不是被标题栏遮住。
 
 ### 自定义标题栏前导操作 {#action-button}
 
@@ -189,7 +189,7 @@ BasicScreen(
 | `CupertinoFlingBehavior` | 惯性滚动，含低速截停阈值 |
 | `CupertinoScrollDecayAnimationSpec` | 衰减曲线，衰减率与 UIScrollView 默认值一致（0.998） |
 
-在 iOS 上，Salt UI 的滚动容器默认已经使用这套惯性曲线，无需任何配置。在其他平台上，你可以手动启用。
+在 iOS 上，SaltUI 的滚动容器默认已经使用这套惯性曲线，无需任何配置。在其他平台上，你可以手动启用。
 
 ### 全局启用 {#cupertino-global}
 

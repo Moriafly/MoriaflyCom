@@ -47,6 +47,7 @@ export default defineConfig({
           items: [
             { text: '主题', link: '/program/salt-ui/foundations/theme' },
             { text: '材质', link: '/program/salt-ui/foundations/material' },
+            { text: 'Glass 玻璃效果', link: '/program/salt-ui/foundations/glass' },
           ]
         },
         {

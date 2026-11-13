@@ -39,6 +39,8 @@ Button(
 
 在设置分组内需要标题、说明和整行交互时，优先使用 `ItemSwitcher`、`ItemSlider` 或 `ItemButton`。状态与操作交给调用方，避免在基础控件外额外叠加相同的点击行为。
 
+玻璃按钮使用 `ButtonAppearance.Glass` 配合 `Modifier.glass(...)`；背景源与交互配置见 [Glass 玻璃效果](/program/salt-ui/foundations/glass#quick-start)。
+
 ## 内容容器 {#containers}
 
 | 组件 | 选择方式 |

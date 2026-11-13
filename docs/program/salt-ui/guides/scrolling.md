@@ -6,7 +6,7 @@
 
 少量且固定的设置分区可放在 `Column` 配合 `verticalScroll` 中；较多或动态增长的内容优先使用 Lazy 容器，避免一次组合全部内容。
 
-Salt UI 在 `com.moriafly.salt.ui.lazy`、`lazy.grid`、`lazy.staggeredgrid` 和 `pager` 中提供了 Lazy 列表、网格、瀑布流和分页实现。它们基于 Compose 的布局模型调整，不应仅凭同名 API 假定所有参数与官方版本完全一致。
+SaltUI 在 `com.moriafly.salt.ui.lazy`、`lazy.grid`、`lazy.staggeredgrid` 和 `pager` 中提供了 Lazy 列表、网格、瀑布流和分页实现。它们基于 Compose 的布局模型调整，不应仅凭同名 API 假定所有参数与官方版本完全一致。
 
 ```kotlin
 import com.moriafly.salt.ui.lazy.LazyColumn
@@ -40,7 +40,7 @@ LazyColumn(
 
 ## Cupertino 滚动 {#cupertino-scroll}
 
-Salt UI 提供橡皮筋越界回弹与惯性滚动。全局和单容器的配置见[Cupertino 过渡滚动](/program/salt-ui/screen#cupertino-scroll)。嵌套的横向或纵向滚动区域应按边缘选择越界行为，避免手势争抢。
+SaltUI 提供橡皮筋越界回弹与惯性滚动。全局和单容器的配置见[Cupertino 过渡滚动](/program/salt-ui/screen#cupertino-scroll)。嵌套的横向或纵向滚动区域应按边缘选择越界行为，避免手势争抢。
 
 ## 材质面板与滚动 {#material}
 

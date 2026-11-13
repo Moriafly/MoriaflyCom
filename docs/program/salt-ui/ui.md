@@ -86,6 +86,8 @@
 
 [材质](/program/salt-ui/foundations/material)：背景源、主次材质、静态 key、缓存和内存成本。
 
+[Glass 玻璃效果](/program/salt-ui/foundations/glass)：局部玻璃表面、采样源、效果类型和交互。
+
 ## 构建页面 {#screen}
 
 [构建页面](/program/salt-ui/screen)：BasicScreen、ScreenCard 和标题栏操作。

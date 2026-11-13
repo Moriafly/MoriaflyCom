@@ -2,7 +2,9 @@
 
 Material 让页面或面板采样背景，再绘制模糊、染色与噪点效果。它由 `SaltTheme` 选择样式，由 `MaterialSource` 提供背景像素，由 `Modifier.material()` 和 `Modifier.subMaterial()` 绘制结果。
 
-这里的 Material 指 Salt UI 的背景材质，不是 Compose Material / Material 3 组件库，也不是操作系统桌面背板。实现基于 [Haze](https://github.com/chrisbanes/haze)，API 位于 `com.moriafly.salt.ui.material`，需要 `@OptIn(UnstableSaltUiApi::class)`。
+这里的 Material 指 SaltUI 的背景材质，不是 Compose Material / Material 3 组件库，也不是操作系统桌面背板。实现基于 [Haze](https://github.com/chrisbanes/haze)，API 位于 `com.moriafly.salt.ui.material`，需要 `@OptIn(UnstableSaltUiApi::class)`。
+
+如果需要给按钮或悬浮控件添加玻璃折射与交互效果，参阅 [Glass 玻璃效果](/program/salt-ui/foundations/glass)。Glass 使用独立的背景源。
 
 ::: info 版本范围
 本文按当前开发实现编写。`MaterialSourceMode` 是新增 API；如果依赖版本尚未提供 `mode` 参数，需要使用包含该 API 的版本。已有版本的基础材质仍可通过 `MaterialSource` 和两个材质 Modifier 接入。

@@ -1,15 +1,15 @@
-# Salt UI
+# SaltUI
 
 清新、简单、用户友好的 Compose Multiplatform 组件库。
 
-Salt UI 提供统一主题、设置元项、页面骨架、模态面板和背景材质，并为 Android、iOS 与 Desktop 提供相应适配。按下方任务进入文档，不必先了解源码模块划分。
+SaltUI 提供统一主题、设置元项、页面骨架、模态面板和背景材质，并为 Android、iOS 与 Desktop 提供相应适配。按下方任务进入文档，不必先了解源码模块划分。
 
 ## 开始使用 {#getting-started}
 
 <span id="开始使用"></span>
 <span id="先决条件"></span>
 
-1. [安装与接入](/program/salt-ui/getting-started/installation)：选择版本、添加依赖，运行第一个 Salt UI 界面。
+1. [安装与接入](/program/salt-ui/getting-started/installation)：选择版本、添加依赖，运行第一个 SaltUI 界面。
 2. [主题](/program/salt-ui/foundations/theme)：配置明暗、颜色、文字、间距和圆角。
 3. [构建页面](/program/salt-ui/screen)：组合 BasicScreen、ScreenCard 与标题栏操作。
 
@@ -22,7 +22,8 @@ Salt UI 提供统一主题、设置元项、页面骨架、模态面板和背景
 | --- | --- |
 | 创建设置、输入和选择列表 | [Item 元项](/program/salt-ui/components/items) |
 | 选择按钮、文字、卡片等基础组件 | [基础组件](/program/salt-ui/components/primitives) |
-| 使用玻璃、亚克力、云母或静态背景缓存 | [材质](/program/salt-ui/foundations/material) |
+| 为页面或面板添加模糊、亚克力、云母或静态背景缓存 | [材质](/program/salt-ui/foundations/material) |
+| 为按钮或悬浮控件添加玻璃效果 | [Glass 玻璃效果](/program/salt-ui/foundations/glass) |
 | 显示菜单、对话框或任务面板 | [弹层与对话框](/program/salt-ui/components/overlays)、[Sheet](/program/salt-ui/sheet) |
 | 管理返回栈与前进栈 | [导航](/program/salt-ui/navigation) |
 | 组织长列表、分页和滑动吸附 | [滚动与列表](/program/salt-ui/guides/scrolling) |
