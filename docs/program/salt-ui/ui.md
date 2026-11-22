@@ -73,14 +73,16 @@
 ## 弹层与对话框 {#dialogs}
 
 <span id="popup"></span>
+<span id="popupactionmenu"></span>
 <span id="popupmenu"></span>
 <span id="popupmenuitem"></span>
+<span id="popupmenubackdrop"></span>
 <span id="popupstate"></span>
 <span id="dialog"></span>
 <span id="bottomsheetscaffold"></span>
 <span id="bottomsheetdialog"></span>
 
-[弹层与对话框](/program/salt-ui/components/overlays)：菜单、对话框及面板的选择；模态面板另见 [Sheet](/program/salt-ui/sheet)。
+[弹出菜单](/program/salt-ui/components/popup-menu)介绍设置项下拉、动作菜单和背景采样。[弹层与对话框](/program/salt-ui/components/overlays)比较各种弹层，模态面板可查阅 [Sheet](/program/salt-ui/sheet)。
 
 ## 材质 {#material}
 

@@ -30,6 +30,8 @@ fun Example() {
 
 默认允许用户点击遮罩、关闭按钮，按 Back / Escape，或在 Bottom 模式向下拖动越过最小高度来产生关闭请求。回调保持 `visible = true` 就继续显示；拖动请求会回到合法高度。业务主动设置 `visible = false` 不触发关闭请求。
 
+正文和底部操作区里的玻璃、模糊菜单可直接采样当前 Sheet 面板。接入示例见[在 Sheet 内使用菜单](/program/salt-ui/components/popup-menu#sheet)。
+
 ## 关闭方式
 
 `SheetProperties` 提供四个独立开关，默认均为 true：

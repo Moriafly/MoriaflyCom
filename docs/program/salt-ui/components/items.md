@@ -43,7 +43,7 @@ fun PlaybackSettings(
 | 密码编辑 | `ItemEditPassword` | 密码输入场景 |
 | 连续数值 | `ItemSlider` | 同时向用户表达数值或单位 |
 | 操作按钮 | `ItemButton` | 立即执行操作；跳转到下一级优先使用 Item |
-| 弹出选择 | `ItemDropdown` | 展示当前值，内容中放置菜单选项 |
+| 弹出选择 | `ItemDropdown` | 展示当前值和弹出选项，见[设置项下拉选择](/program/salt-ui/components/popup-menu#item-dropdown) |
 | 提示信息 | `ItemTip`、`ItemInfo` | 补充解释，后者支持带图标与颜色的信息 |
 | 分隔与间距 | `ItemDivider`、`ItemSpacer` | 仅在确实存在内容分组时使用 |
 

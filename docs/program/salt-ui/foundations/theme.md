@@ -57,13 +57,15 @@ SaltTheme(
 | `onHighlight` | 强调色上的文字与图标 |
 | `text` | 主要文本与图标 |
 | `subText` | 次要文本 |
-| `background` | 页面主背景 |
-| `subBackground` | 卡片、分组等次背景 |
-| `popup` | 弹出界面背景 |
+| `background` | 页面与窗口的基础表面 |
+| `subBackground` | 页面内的卡片和分组表面 |
+| `popup` | 页面之上的菜单和对话框表面 |
 | `stroke` | 描边与边界 |
 | `success` | 成功状态 |
 | `warning` | 警告状态 |
 | `error` | 错误状态 |
+
+分别为页面、卡片和浮层选择颜色。深色主题可以让浮层比卡片略亮，以区分两者的层级。菜单材质和透明度的配置见[颜色与材质样式](/program/salt-ui/components/popup-menu#style)。
 
 优先基于默认配色修改需要的字段，保留其余平台默认值：
 

@@ -6,8 +6,9 @@
 
 | 场景 | 组件 | 说明 |
 | --- | --- | --- |
-| 锚点附近的菜单 | `PopupMenu`、`PopupMenuItem` | 通过 PopupState 管理菜单状态 |
-| 设置项的弹出选择 | `ItemDropdown` | 复用设置项布局与当前值展示 |
+| 锚点附近的动作菜单 | `PopupActionMenu` | 声明动作、选择项和子菜单，通过 `expanded` 控制显隐 |
+| 设置项的弹出选择 | `ItemDropdown` | 显示当前值，内容中使用 `PopupMenuItem` |
+| 锚点附近的自定义菜单内容 | `PopupMenu` | 通过 `expanded` 控制显隐，自行组织内容 |
 | 通用弹出内容 | `Popup` | 自定义内容与锚点布局 |
 | 模态确认或简短任务 | `Dialog` | 使用库内跨平台对话框 |
 | 移动页面 / 桌面对话框适配 | `AdaptiveDialog` | 随平台使用不同承载形式 |
@@ -15,11 +16,9 @@
 | Android 底部对话框 | `BottomSheetDialog` | Android 平台专用 |
 | 独立桌面窗口 | `SaltDialogWindow` | 见 [Desktop](/program/salt-ui/desktop#saltdialogwindow) |
 
-## 菜单状态 {#popup}
+## 弹出菜单 {#popup}
 
-使用 `rememberPopupState()` 创建菜单状态，再把同一个 state 传给触发入口和菜单。对于常见的设置选项，优先让 `ItemDropdown` 组织这部分结构，避免重复处理条目布局。
-
-具体接口见 [Popup 源码目录](https://github.com/Moriafly/SaltUI/tree/main/ui2/src/commonMain/kotlin/com/moriafly/salt/ui/popup)。
+选项声明、触点定位、关闭状态和玻璃背景的接入见[弹出菜单](/program/salt-ui/components/popup-menu)。
 
 ## Sheet 与 Scaffold {#bottomsheetscaffold}
 
@@ -39,4 +38,6 @@ BottomSheetScaffold(
 
 ## 背景材质 {#material}
 
-弹层可能使用不同的原生承载和坐标空间，不应默认依赖页面壁纸的采样。需要独立背景时，通过 `DisableMaterial` 包裹内容，并提供明确的背景色。材质源、作用域与回退的区别见[材质](/program/salt-ui/foundations/material#fallback)。
+弹层可能使用不同的原生承载和坐标空间。使用页面 Material 的组件需要独立背景时，可以用 `DisableMaterial` 包裹内容并指定背景色。材质源、作用域与回退见[材质](/program/salt-ui/foundations/material#fallback)。
+
+弹出菜单通过 `PopupMenuBackdrop` 采样。需要纯色菜单时，在 `PopupMenuDefaults.style()` 中选择 `PopupMenuMaterial.Solid`。具体配置见[菜单的颜色与材质样式](/program/salt-ui/components/popup-menu#style)。

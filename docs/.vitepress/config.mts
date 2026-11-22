@@ -55,6 +55,7 @@ export default defineConfig({
           items: [
             { text: '基础组件', link: '/program/salt-ui/components/primitives' },
             { text: 'Item 元项', link: '/program/salt-ui/components/items' },
+            { text: '弹出菜单', link: '/program/salt-ui/components/popup-menu' },
             { text: '弹层与对话框', link: '/program/salt-ui/components/overlays' },
             { text: 'Sheet', link: '/program/salt-ui/sheet' },
           ]

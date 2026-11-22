@@ -24,7 +24,8 @@ SaltUI 提供统一主题、设置元项、页面骨架、模态面板和背景�
 | 选择按钮、文字、卡片等基础组件 | [基础组件](/program/salt-ui/components/primitives) |
 | 为页面或面板添加模糊、亚克力、云母或静态背景缓存 | [材质](/program/salt-ui/foundations/material) |
 | 为按钮或悬浮控件添加玻璃效果 | [Glass 玻璃效果](/program/salt-ui/foundations/glass) |
-| 显示菜单、对话框或任务面板 | [弹层与对话框](/program/salt-ui/components/overlays)、[Sheet](/program/salt-ui/sheet) |
+| 显示动作菜单或设置项下拉 | [弹出菜单](/program/salt-ui/components/popup-menu) |
+| 显示对话框或任务面板 | [弹层与对话框](/program/salt-ui/components/overlays)、[Sheet](/program/salt-ui/sheet) |
 | 管理返回栈与前进栈 | [导航](/program/salt-ui/navigation) |
 | 组织长列表、分页和滑动吸附 | [滚动与列表](/program/salt-ui/guides/scrolling) |
 | 配置 Android 入口与系统栏 | [Android](/program/salt-ui/platforms/android) |
