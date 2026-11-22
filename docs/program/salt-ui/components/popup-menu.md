@@ -10,15 +10,13 @@
 
 | 场景 | 组件 | 调用方负责 |
 | --- | --- | --- |
-| 设置行展示当前值，例如音质为高 | `ItemDropdown` 和 `PopupMenuItem` | 保存选中值，选完调用 `state.dismiss()` |
+| 设置行展示当前值，例如歌词显示为开启 | `ItemDropdown` 和 `PopupMenuItem` | 保存选中值，选完调用 `state.dismiss()` |
 | 更多操作、右键或长按，或者需要单选、多选、子菜单和键盘导航 | `PopupActionMenu` | 持有 `expanded`，声明菜单项，处理选择结果和关闭请求 |
 | 说明、状态、自定义控件等任意布局 | `PopupMenu` | 持有 `expanded`，组织内容和关闭时机 |
 
-用枚举、稳定 ID 或布尔值表达业务选择。实际应用的标题、选项和搜索提示用 `stringResource` 读取。可在上层 Composable 读取，或在 `text = { … }` 这样的可组合插槽中读取。带动态值的文案使用资源占位符，方便译文调整词序。
-
 ## 设置项下拉选择 {#item-dropdown}
 
-`ItemDropdown` 自带整行触发区域、右侧当前值和箭头。先用业务值判断选中项，再分别映射成行内和菜单里的显示文字。内容作用域的 `state` 控制菜单显隐。
+`ItemDropdown` 自带整行触发区域、右侧当前值和箭头。用 `value` 显示当前设置，用 `selected` 标记对应选项。点击选项时，通过内容作用域里的 `state.dismiss()` 关闭菜单。
 
 ```kotlin
 import androidx.compose.runtime.Composable
@@ -27,36 +25,34 @@ import com.moriafly.salt.ui.ItemDropdown
 import com.moriafly.salt.ui.UnstableSaltUiApi
 import com.moriafly.salt.ui.popup.PopupMenuItem
 
-enum class AudioQuality(
-    val label: String
-) {
-    Low("低"),
-    Medium("中"),
-    High("高")
-}
-
 @OptIn(UnstableSaltUiApi::class)
 @Composable
-fun QualitySetting(
-    quality: AudioQuality,
-    onQualityChange: (AudioQuality) -> Unit,
+fun LyricsVisibilitySetting(
+    showLyrics: Boolean,
+    onShowLyricsChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier
 ) {
     ItemDropdown(
-        text = "音质",
-        value = quality.label,
+        text = "歌词显示",
+        value = if (showLyrics) "开启" else "关闭",
         modifier = modifier
     ) {
-        AudioQuality.entries.forEach { option ->
-            PopupMenuItem(
-                onClick = {
-                    onQualityChange(option)
-                    state.dismiss()
-                },
-                selected = quality == option,
-                text = option.label
-            )
-        }
+        PopupMenuItem(
+            onClick = {
+                state.dismiss()
+                onShowLyricsChange(true)
+            },
+            selected = showLyrics,
+            text = "开启"
+        )
+        PopupMenuItem(
+            onClick = {
+                state.dismiss()
+                onShowLyricsChange(false)
+            },
+            selected = !showLyrics,
+            text = "关闭"
+        )
     }
 }
 ```
@@ -84,19 +80,12 @@ import com.moriafly.salt.ui.popup.PopupActionMenu
 import com.moriafly.salt.ui.popup.popupMenuAnchor
 import com.moriafly.salt.ui.popup.rememberPopupMenuAnchor
 
-enum class LibrarySort(
-    val label: String
-) {
-    Title("按标题"),
-    RecentlyAdded("最近添加")
-}
-
 @OptIn(UnstableSaltUiApi::class)
 @Composable
 fun LibraryMenu(
-    sort: LibrarySort,
+    favoritesOnly: Boolean,
     showArtist: Boolean,
-    onSortChange: (LibrarySort) -> Unit,
+    onFavoritesOnlyChange: (Boolean) -> Unit,
     onShowArtistChange: (Boolean) -> Unit,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier
@@ -122,15 +111,18 @@ fun LibraryMenu(
             )
             divider()
             submenu(
-                text = { Text(text = "排序方式") }
+                text = { Text(text = "显示范围") }
             ) {
-                LibrarySort.entries.forEach { option ->
-                    radioItem(
-                        text = { Text(text = option.label) },
-                        selected = sort == option,
-                        onClick = { onSortChange(option) }
-                    )
-                }
+                radioItem(
+                    text = { Text(text = "全部歌曲") },
+                    selected = !favoritesOnly,
+                    onClick = { onFavoritesOnlyChange(false) }
+                )
+                radioItem(
+                    text = { Text(text = "仅收藏") },
+                    selected = favoritesOnly,
+                    onClick = { onFavoritesOnlyChange(true) }
+                )
             }
             toggleItem(
                 text = { Text(text = "显示艺术家") },
