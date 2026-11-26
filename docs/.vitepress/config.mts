@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { enSaltUiSidebar, saltUiRewrites, zhSaltUiSidebar } from './salt-ui.mts'
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
@@ -6,15 +7,44 @@ export default defineConfig({
   description: "Moriafly Official | 不要糖醋放椒盐 | 椒盐音乐 | Salt Player",
   base: '/',
   // Organize sources by topic while preserving published page URLs and anchors.
-  rewrites: {
-    'program/salt-ui/guides/screen.md': 'program/salt-ui/screen.md',
-    'program/salt-ui/guides/navigation.md': 'program/salt-ui/navigation.md',
-    'program/salt-ui/components/sheet.md': 'program/salt-ui/sheet.md',
-    'program/salt-ui/platforms/desktop.md': 'program/salt-ui/desktop.md',
-    'program/salt-ui/platforms/adaptive-window.md': 'program/salt-ui/adaptive-window.md',
-    'program/salt-ui/reference/core.md': 'program/salt-ui/core.md',
+  rewrites: saltUiRewrites,
+  locales: {
+    root: {
+      label: '简体中文',
+      lang: 'zh-CN',
+      themeConfig: {
+        langMenuLabel: '切换语言',
+        outline: { label: '本页目录' },
+        docFooter: { prev: '上一篇', next: '下一篇' },
+        sidebarMenuLabel: '菜单',
+        returnToTopLabel: '返回顶部',
+      },
+    },
+    en: {
+      label: 'English',
+      lang: 'en',
+      link: '/en/program/salt-ui/',
+      title: 'SaltUI',
+      description: 'SaltUI documentation for Compose Multiplatform.',
+      themeConfig: {
+        nav: [{ text: 'SaltUI', link: '/en/program/salt-ui/' }],
+        sidebar: enSaltUiSidebar,
+      },
+    },
   },
   themeConfig: {
+    i18nRouting({ page, site }, hash, targetLocale) {
+      const relativePath = page.value.relativePath.replace(/^en\//, '')
+      const path = '/' + relativePath
+        .replace(/(^|\/)index\.md$/, '$1')
+        .replace(/\.md$/, site.value.cleanUrls ? '' : '.html')
+      const prefix = targetLocale === 'en' ? '/en' : ''
+      if (!path.startsWith('/program/salt-ui/')) {
+        return prefix + '/program/salt-ui/'
+      }
+
+      return prefix + path + hash
+    },
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: '首页', link: '/' }
@@ -34,57 +64,7 @@ export default defineConfig({
           ]
         }
       ],
-      '/program/salt-ui/': [
-        {
-          text: '开始使用',
-          items: [
-            { text: '概述', link: '/program/salt-ui/' },
-            { text: '安装与接入', link: '/program/salt-ui/getting-started/installation' },
-          ]
-        },
-        {
-          text: '设计基础',
-          items: [
-            { text: '主题', link: '/program/salt-ui/foundations/theme' },
-            { text: '材质', link: '/program/salt-ui/foundations/material' },
-            { text: 'Glass 玻璃效果', link: '/program/salt-ui/foundations/glass' },
-          ]
-        },
-        {
-          text: '组件',
-          items: [
-            { text: '基础组件', link: '/program/salt-ui/components/primitives' },
-            { text: 'Item 元项', link: '/program/salt-ui/components/items' },
-            { text: '弹出菜单', link: '/program/salt-ui/components/popup-menu' },
-            { text: '弹层与对话框', link: '/program/salt-ui/components/overlays' },
-            { text: 'Sheet', link: '/program/salt-ui/sheet' },
-          ]
-        },
-        {
-          text: '使用指南',
-          items: [
-            { text: '构建页面', link: '/program/salt-ui/screen' },
-            { text: '导航', link: '/program/salt-ui/navigation' },
-            { text: '滚动与列表', link: '/program/salt-ui/guides/scrolling' },
-          ]
-        },
-        {
-          text: '平台适配',
-          items: [
-            { text: 'Android', link: '/program/salt-ui/platforms/android' },
-            { text: 'Desktop', link: '/program/salt-ui/desktop' },
-            { text: '自适应窗口', link: '/program/salt-ui/adaptive-window' },
-          ]
-        },
-        {
-          text: 'API 参考',
-          items: [
-            { text: 'UI 模块索引', link: '/program/salt-ui/ui' },
-            { text: '修饰符与工具', link: '/program/salt-ui/reference/utilities' },
-            { text: 'Core 模块', link: '/program/salt-ui/core' },
-          ]
-        },
-      ],
+      ...zhSaltUiSidebar,
       '/program/spw/': [
         {
           text: 'SPW',

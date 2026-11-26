@@ -4,7 +4,12 @@ Sheet 适合承载临时任务、选择和表单。其他弹层的选择见[弹�
 
 `Sheet` 是 SaltUI 的模态面板，通过 `visible: Boolean` 和 `onDismissRequest` 管理显隐。高度、动画、平台承载、遮罩、返回处理与退出释放由组件管理。需要等待退场完成时，可额外传入 `SheetState`。接口位于 `com.moriafly.salt.ui.sheet`，目前标记为 `@UnstableSaltUiApi`。
 
-## 最简调用
+<img class="salt-ui-preview salt-ui-preview-light" src="/salt-ui/sheet-floating-desktop-light.png" alt="SaltUI 桌面窗口截图，浮动播放队列覆盖在已调暗的打开按钮上方" width="704" height="440" loading="lazy">
+<img class="salt-ui-preview salt-ui-preview-dark" src="/salt-ui/sheet-floating-desktop-dark.png" alt="SaltUI 桌面窗口截图，浮动播放队列覆盖在已调暗的打开按钮上方" width="704" height="440" loading="lazy">
+
+## 最简调用 {#quick-start}
+
+<span id="最简调用"></span>
 
 ```kotlin
 @OptIn(UnstableSaltUiApi::class)
@@ -32,7 +37,9 @@ fun Example() {
 
 正文和底部操作区里的玻璃、模糊菜单可直接采样当前 Sheet 面板。接入示例见[在 Sheet 内使用菜单](/program/salt-ui/components/popup-menu#sheet)。
 
-## 关闭方式
+## 关闭方式 {#dismissal}
+
+<span id="关闭方式"></span>
 
 `SheetProperties` 提供四个独立开关，默认均为 true：
 
@@ -74,7 +81,9 @@ val properties = SheetProperties(dismissible = !uploading)
 
 这些配置只控制 Sheet 自身的用户关闭入口。业务主动设置 `visible = false`、移除导航页面，或自行处理取消、完成按钮时，不受这些开关限制。上传期间业务按钮是否可用由调用方决定。迁移时，将对 `properties.dismissible` 的读取改为所关心的独立开关；`dismissible` 仅用于批量配置。
 
-## 等待退场完成
+## 等待退场完成 {#await-hidden}
+
+<span id="等待退场完成"></span>
 
 普通页面继续使用上面的调用即可。导航场景需要等待 Sheet 完全退出，再释放页面或导航 Entry 时，可以外提 `SheetState`：
 
@@ -108,7 +117,9 @@ Sheet(
 
 一个 state 同时只能绑定一个 Sheet 调用，完全解绑后可以复用。它属于 UI 生命周期，应在 UI 线程访问，不放入 `rememberSaveable` 或持久化数据。Sheet 自己管理正文状态的保留与清理，`SheetState` 不保存正文、停靠高度或导航栈。
 
-## 隐藏与状态保留
+## 隐藏与状态保留 {#retain-state}
+
+<span id="隐藏与状态保留"></span>
 
 默认情况下，Sheet 完整退出后清理正文中 `rememberSaveable` 保存的状态，所选停靠高度也重置为 `initialDetent`；下次打开从初始状态开始。在退场动画结束前重新打开会中断退场并保留当前状态。
 
@@ -149,7 +160,9 @@ Sheet(
 
 重新进入流程时将 `showingDetails` 设为 false，再将 `flowVisible` 设为 true。组件不推断父子关系，也不提供导航栈。调用方外提的状态不属于 Sheet 的清理范围。
 
-## 多高度列表
+## 多高度列表 {#detents}
+
+<span id="多高度列表"></span>
 
 ```kotlin
 Sheet(
@@ -258,11 +271,15 @@ action 保留标准 SaltUI Button 的胶囊形状，不覆盖按钮圆角。四�
 
 同一个所属窗口最多一个 Sheet 的 `visible` 为 true。可以在同一次业务更新中将旧 Sheet 设为 false、新 Sheet 设为 true，两个面板的退场和展开动画交叠运行。所属窗口的协调器只管理呈现、遮罩和输入，不表示导航栈；是否返回父页面以及何时结束流程由调用方决定。
 
-## 草稿确认
+## 草稿确认 {#draft-confirmation}
+
+<span id="草稿确认"></span>
 
 在 `onDismissRequest` 中检查未保存内容，保持 visible 为 true，并在 Sheet 的正文组合内呈现普通确认对话框。继续编辑只关确认框；确认放弃后再将 visible 设为 false。正文内呈现确认框能让它成为当前 Sheet 的子模态。
 
-## Sample 体验
+## Sample 体验 {#sample}
+
+<span id="sample-体验"></span>
 
 桌面运行 `./gradlew.bat :desktopApp:run`，从首页进入 **Sheet**。Android 使用 `androidApp` 的 debug APK；iOS 使用现有 `iosApp` 工程。
 
@@ -274,13 +291,17 @@ action 保留标准 SaltUI Button 的胶囊形状，不覆盖按钮圆角。四�
 
 自适应判断共用 `salt-adaptive-window` 的窗口信息，ui2 已通过 API 依赖提供该模块。`LocalSaltAdaptiveWindow.current` 自动读取当前原生窗口，应用入口和主题不需要手动添加 Provider；Sheet 通过内部宿主参数使用所属窗口的信息，不覆盖正文中的窗口 Local。旋转、分屏和 Desktop 多窗口分别跟随自己的窗口尺寸，在 Sheet 内创建的新原生窗口也自动使用自身信息；安全区与键盘仍由 Sheet 宿主负责。受控预览与兼容说明见[自适应窗口](/program/salt-ui/adaptive-window)。
 
-## 兼容性 {#兼容与验证范围}
+## 兼容性 {#compatibility}
+
+<span id="兼容与验证范围"></span>
 
 旧 `BottomSheetScaffold`、`BottomSheetDialog` 保持原接口，不需要迁移。Sheet 不依赖 SwiftUI 运行时或 commonMain 的 Material 3 组件，`SheetState` 仅用于观察呈现生命周期。
 
 `SheetProperties(dismissible = ...)` 和 `copy(dismissible = ...)` 继续统一设置关闭权限，原有位置参数构造与 `copy(displayMode, dismissible, ...)` 均保持该行为。旧二进制的统一关闭入口不能表达混合配置：即使只执行 `copy(displayMode = ...)`，只要传入配置有任一关闭入口被禁用，返回配置的四个关闭入口都会禁用。需要读取或保留各入口不同权限的客户端应使用新的独立开关并重新编译。
 
-## 平台行为 {#审查修复}
+## 平台行为 {#platform-behavior}
+
+<span id="审查修复"></span>
 
 窗口、键盘、密度和字体缩放变化会更新布局，并保留动画当前位置与速度。多停靠点的拖动可以跨越多个高度，释放后的目标根据当前位置与速度方向选择。页面离开组合时会释放所属窗口的呈现占用。
 

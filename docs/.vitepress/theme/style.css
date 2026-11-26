@@ -178,3 +178,14 @@
 * {
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
+
+.vp-doc .salt-ui-preview {
+  height: auto;
+  max-width: 100%;
+  border-radius: 12px;
+}
+
+html:not(.dark) .vp-doc .salt-ui-preview-dark,
+html.dark .vp-doc .salt-ui-preview-light {
+  display: none;
+}

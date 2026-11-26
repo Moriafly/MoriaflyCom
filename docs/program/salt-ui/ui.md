@@ -86,7 +86,7 @@
 
 ## 材质 {#material}
 
-[材质](/program/salt-ui/foundations/material)：背景源、主次材质、静态 key、缓存和内存成本。
+[材质](/program/salt-ui/foundations/material)：背景源、主次材质、主题作用域与回退。
 
 [Glass 玻璃效果](/program/salt-ui/foundations/glass)：局部玻璃表面、采样源、效果类型和交互。
 

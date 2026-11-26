@@ -22,7 +22,7 @@ SaltUI 提供统一主题、设置元项、页面骨架、模态面板和背景�
 | --- | --- |
 | 创建设置、输入和选择列表 | [Item 元项](/program/salt-ui/components/items) |
 | 选择按钮、文字、卡片等基础组件 | [基础组件](/program/salt-ui/components/primitives) |
-| 为页面或面板添加模糊、亚克力、云母或静态背景缓存 | [材质](/program/salt-ui/foundations/material) |
+| 为页面或面板添加模糊、亚克力或云母 | [材质](/program/salt-ui/foundations/material) |
 | 为按钮或悬浮控件添加玻璃效果 | [Glass 玻璃效果](/program/salt-ui/foundations/glass) |
 | 显示动作菜单或设置项下拉 | [弹出菜单](/program/salt-ui/components/popup-menu) |
 | 显示对话框或任务面板 | [弹层与对话框](/program/salt-ui/components/overlays)、[Sheet](/program/salt-ui/sheet) |
@@ -37,13 +37,21 @@ SaltUI 提供统一主题、设置元项、页面骨架、模态面板和背景�
 
 <span id="兼容性"></span>
 
-文档以当前开发实现为基础，包含标记为非稳定的 API。使用前先对照选用版本的 [Compose 兼容性表](https://github.com/Moriafly/SaltUI#compatibility)和[发布说明](https://github.com/Moriafly/SaltUI/releases)。新增的静态材质缓存等接口可能尚未包含在已发布版本中。
+文档跟随 SaltUI 开发源码。菜单和 Glass 示例已按 [`3cb7cbf`](https://github.com/Moriafly/SaltUI/tree/3cb7cbfcec37f906698afb1221b91c78dac33e0f) 核对，该提交的版本为 `3.1.0-alpha02`。使用非稳定 API 前，请查看所选版本的 [Compose 兼容性表](https://github.com/Moriafly/SaltUI#compatibility)和[发布说明](https://github.com/Moriafly/SaltUI/releases)。
 
 依赖坐标与模块选择见[安装与接入](/program/salt-ui/getting-started/installation#modules)，UI 能力总览见 [UI 模块索引](/program/salt-ui/ui)。
 
 ## 示例与源码 {#resources}
 
+在 SaltUI 源码目录运行 `./gradlew :desktopApp:run`，Windows 使用 `gradlew.bat :desktopApp:run`。从首页打开 **Popup menus**、**Glass** 或 **Sheet**，可以体验文档介绍的组件和交互。
+
 - [共享 Sample](https://github.com/Moriafly/SaltUI/tree/main/shared)：查看完整页面和交互用法。
-- [Android 启动工程](https://github.com/Moriafly/SaltUI/tree/main/androidApp)与 [Desktop 启动工程](https://github.com/Moriafly/SaltUI/tree/main/desktopApp)：运行平台示例。
+- [Android 启动工程](https://github.com/Moriafly/SaltUI/tree/main/androidApp)、[iOS 启动工程](https://github.com/Moriafly/SaltUI/tree/main/iosApp)与 [Desktop 启动工程](https://github.com/Moriafly/SaltUI/tree/main/desktopApp)：运行平台示例。
 - [GitHub 源码](https://github.com/Moriafly/SaltUI)：查看当前 API 实现与贡献方式。
 - [文本描述与翻译规范](/standards/tdts)：保持界面文案一致。
+
+## 设计参考 {#design-references}
+
+- WinUI 把控件选择、对应 API 和 Gallery 示例放在同一页。SaltUI 的[弹层选型表](/program/salt-ui/components/overlays#dialogs)采用这一结构，先把命令、确认和临时任务区分开。[WinUI 菜单文档](https://learn.microsoft.com/en-us/windows/apps/develop/ui/controls/menus)
+- Material 3 的 Compose 文档从触发器、展开状态和关闭回调讲起，再展示效果。SaltUI 的[弹出菜单示例](/program/salt-ui/components/popup-menu#action-menu)也按这条路径展开。[Material 3 Compose 菜单指南](https://developer.android.com/develop/ui/compose/components/menu)
+- SwiftUI 按命令、上下文菜单和嵌套项组织入口。SaltUI 的[菜单交互说明](/program/salt-ui/components/popup-menu#anchor)单独说明触发方式，以及桌面级联和移动端子页的差异。[SwiftUI 菜单与命令](https://developer.apple.com/documentation/swiftui/menus-and-commands)

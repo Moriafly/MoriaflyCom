@@ -98,7 +98,9 @@ BasicScreen(
 
 系统会根据运行平台自动选择该平台上效果最好的类型，并在不支持时逐级降级，因此通常无需手动指定。`isSupported()` 与 `supportedEntries()` 可用于自建设置界面时只展示当前平台真正可用的选项。要为某个页面单独指定，传入 style 参数；要全局调整，自定义 `SaltTheme` 的 `basicScreenStyle`。
 
-### 最佳实践
+### 最佳实践 {#title-bar-guidance}
+
+<span id="最佳实践"></span>
 
 - 让 BasicScreen 决定页面结构。不要在内容区再嵌套一层自定义标题栏。
 - 通过 contentPadding 让内容从标题栏下方开始，而不是把 padding 写死为固定值。
@@ -173,7 +175,9 @@ BasicScreen(
 }
 ```
 
-### 最佳实践
+### 最佳实践 {#section-guidance}
+
+<span id="最佳实践-1"></span>
 
 - 一个分区只回答一个主题。标题写名词（「播放」「外观」），说明文字写后果与限制，不要重复标题。
 - 同一分区内的条目保持同类。类型不同的操作分属不同的卡片。
@@ -228,7 +232,9 @@ Column(
 
 `rememberCupertinoOverscrollEffect` 与 `CupertinoOverscrollEffectFactory` 支持按边缘禁用越界滚动（`allowTopOverscroll`、`allowBottomOverscroll`、`allowStartOverscroll`、`allowEndOverscroll`），例如让横向分页容器只在末端回弹。
 
-### 最佳实践
+### 最佳实践 {#scrolling-guidance}
+
+<span id="最佳实践-2"></span>
 
 - 全应用统一手感。要么全局启用，要么不用，避免同一应用内两套滚动体验。
 - 惯性曲线在 iOS 上已默认生效，不要重复为 iOS 配置。

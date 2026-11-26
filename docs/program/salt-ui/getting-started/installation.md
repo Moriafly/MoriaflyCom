@@ -8,11 +8,11 @@ SaltUI 基于 Compose Multiplatform。先在已有的 Compose 项目中添加依
 
 ```kotlin
 commonMain.dependencies {
-    implementation("io.github.moriafly:salt-ui:<TAG>")
+    implementation("io.github.moriafly:salt-ui:3.1.0-alpha02")
 }
 ```
 
-Android 单平台项目也可以在对应模块的 `dependencies` 中添加同一依赖。将 `<TAG>` 替换为选用版本；先检查该版本的 [Compose 兼容性表](https://github.com/Moriafly/SaltUI#compatibility)，不要仅按版本号猜测兼容范围。
+Android 单平台项目也可以在对应模块的 `dependencies` 中添加同一依赖。示例使用已发布的 `3.1.0-alpha02`。如果项目使用其他版本，请核对该版本的 [Compose 兼容性表](https://github.com/Moriafly/SaltUI#compatibility)。
 
 版本列表见 [Maven Central](https://central.sonatype.com/artifact/io.github.moriafly/salt-ui) 和 [GitHub Releases](https://github.com/Moriafly/SaltUI/releases)。本文档包含当前开发中的 API，具体可用接口以所选版本为准。
 
@@ -88,6 +88,6 @@ Core 和 Adaptive Window 各有对应的非稳定 API 标记，见各自文档�
 - [主题](/program/salt-ui/foundations/theme)：统一明暗模式、颜色、文字、间距和圆角。
 - [构建页面](/program/salt-ui/screen)：用 BasicScreen 和 ScreenCard 搭建页面。
 - [Item 元项](/program/salt-ui/components/items)：构建设置、输入与选择界面。
-- [材质](/program/salt-ui/foundations/material)：接入壁纸、玻璃、亚克力与静态缓存。
+- [材质](/program/salt-ui/foundations/material)：为页面和卡片接入模糊、亚克力或云母背景。
 - [Glass 玻璃效果](/program/salt-ui/foundations/glass)：为按钮和悬浮控件接入玻璃表面。
 - [Sample 源码](https://github.com/Moriafly/SaltUI/tree/main/shared)：查看可运行的共享示例；Android 和 Desktop 启动工程分别位于仓库的 `androidApp` 和 `desktopApp`。

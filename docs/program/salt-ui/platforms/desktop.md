@@ -203,7 +203,9 @@ SaltWindow(
 | `captionButtonsVisible` | 是否显示窗口按钮 |
 | `backgroundType` | 窗口背景类型；选用前通过 `isSupported()` 判断当前平台是否支持 |
 | `extraDisplayScale` / `extraFontScale` | 在当前显示缩放和字体缩放基础上额外应用的倍率 |
-| `onVisibleChange` | 接收窗口显示或隐藏的通知 |
+
+
+从 3.1 起，在 `SaltWindow` 或 `SaltDialogWindow` 上直接传入 `onVisibleChange`、`onResizeEdgeChange`。`SaltWindowProperties` 和 `default()` 无需类型参数。
 
 ## LocalSaltWindowInfo {#localsaltwindowinfo}
 

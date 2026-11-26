@@ -72,6 +72,7 @@ fun InfoCard() {
 | --- | --- |
 | `TitleBar` | 需要自行组合页面时使用的标题栏 |
 | `BottomBar`、`BottomBarItem` | 底部导航栏及其条目 |
+| `FloatingBottomBar` | 悬浮玻璃导航栏，可传入 `glassSource`。见 [Glass 玻璃效果](/program/salt-ui/foundations/glass#interaction) |
 | `TitleBarButton` | 标题栏操作，见[构建页面](/program/salt-ui/screen#titlebarbutton) |
 
 如果没有自定义页面骨架的需求，先使用 `BasicScreen`，由它统一处理标题栏与内容安全区域。Desktop 原生窗口标题栏另见 [Desktop](/program/salt-ui/desktop)。

@@ -62,7 +62,9 @@ fun Example() {
 
 `formFactor` 描述设备形态，不替代窗口尺寸。Android 按当前显示器的最大窗口范围估算手机与平板，不使用随分屏缩小的资源限定尺寸；Android 11 之前使用显示器尺寸兼容处理。汽车与折叠设备另按平台特征识别，这些判断仍属于设备形态估算。平板上的窄分屏也可以是 Compact；组件应依据各自需要的窗口空间选择布局。系统栏、切口和键盘 inset 仍由布局组件处理，不从窗口尺寸中统一扣除。
 
-## 主题与 Sheet
+## 主题与 Sheet {#theme-and-sheet}
+
+<span id="主题与-sheet"></span>
 
 `SaltTheme` 和 Sample 的 `AppTheme` 只管理主题。自适应信息直接来自当前窗口，忘记添加包装不会影响默认行为。Sample 的宽布局使用 `WindowSizeClass`，Sheet 则使用同一窗口信息中的宽度与高度选择呈现方式。
 
@@ -94,6 +96,8 @@ ProvideSaltAdaptiveWindow(
 
 旧版双参数 `SaltAdaptiveWindow` 构造、copy 和 Local 入口保留二进制兼容。双参数创建的值使用 `DpSize.Unspecified`；Sheet 遇到这种值时使用宿主的宽、高选择呈现方式。
 
-## 平台适配 {#验证范围}
+## 平台适配 {#platform-behavior}
+
+<span id="验证范围"></span>
 
 使用窗口宽、高决定布局，并分别考虑旋转、分屏和 Desktop 多窗口。创建独立原生窗口后，在新窗口内读取自己的窗口信息；系统栏和键盘安全区域继续由对应布局处理。不要把设备分类当作当前可用窗口空间。

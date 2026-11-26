@@ -1,9 +1,12 @@
 # 弹出菜单
 
-先按触发入口和菜单内容选择组件。
+用弹出菜单在触发器附近呈现少量命令或选项。下图截自 SaltUI 桌面窗口，展示了排序按钮、互斥选项、开关和展开的 **Order** 子菜单。
+
+<img class="salt-ui-preview salt-ui-preview-light" src="/salt-ui/popup-menu-desktop-light.png" alt="SaltUI 桌面排序菜单，包含已选的标题排序、艺术家显示开关和展开的排序方向子菜单" width="780" height="402" loading="lazy">
+<img class="salt-ui-preview salt-ui-preview-dark" src="/salt-ui/popup-menu-desktop-dark.png" alt="SaltUI 桌面排序菜单，包含已选的标题排序、艺术家显示开关和展开的排序方向子菜单" width="780" height="402" loading="lazy">
 
 ::: info 适用版本
-示例以 SaltUI [3.1.0-alpha01](https://github.com/Moriafly/SaltUI/releases/tag/3.1.0-alpha01) 的 API 为准。选择构件版本时见[安装与接入](/program/salt-ui/getting-started/installation)。示例运行在 `SaltTheme` 下，并通过 `@OptIn(UnstableSaltUiApi::class)` 使用菜单 API。
+示例以 SaltUI [`3.1.0-alpha02`](https://github.com/Moriafly/SaltUI/tree/3cb7cbfcec37f906698afb1221b91c78dac33e0f) 的 API 为准。选择构件版本时见[安装与接入](/program/salt-ui/getting-started/installation)。示例运行在 `SaltTheme` 下，并通过 `@OptIn(UnstableSaltUiApi::class)` 使用菜单 API。
 :::
 
 ## 选择组件 {#choose}
@@ -149,10 +152,10 @@ fun LibraryMenu(
 
 - 每个触发器使用自己的 `rememberPopupMenuAnchor()`。将 `Modifier.popupMenuAnchor(anchor)` 挂到触发器，在处理点击、右键或长按的回调中调用 `anchor.open { expanded = true }`。使用自定义指针处理时，把采集位置的修饰符放在处理右键的修饰符之前。键盘、无障碍和程序打开使用布局锚点。
 - 需要沿按钮边缘展开时，省略 `anchor`，在按钮回调中直接更新 `expanded`。`offset` 使用 `DpOffset`。需要自定义定位时传入 `popupPositionProvider`，它优先于自动定位，接收布局锚点的边界、窗口尺寸和可见菜单面板的像素尺寸。
-- 桌面的子菜单从父项旁展开。默认的焦点设置下，上下方向键切换项目，Enter 或空格执行，左右方向键进入或返回子菜单，Esc 逐级退出。`properties` 接受 Compose 的 `PopupProperties`，可调整焦点、外部点击和返回关闭。
+- 桌面的子菜单从父项旁展开。默认的焦点设置下，上下方向键在可用项之间移动，Home 和 End 跳到首尾，Enter 或空格执行。左右方向键按布局方向进入或返回子菜单，Esc 逐级退出。`properties` 接受 Compose 的 `PopupProperties`，可调整焦点、外部点击和返回关闭。
 - 在触屏上，子菜单替换当前页，点击页标题的返回箭头回到上一级。短菜单打开后可按住可用项滑选并在松手时提交，超出可用高度的菜单可以滚动。
 
-右键、长按和带图标与无图标的菜单项混排可参考 SaltUI Sample 的 [TrackContextMenuExample](https://github.com/Moriafly/SaltUI/blob/3.1.0-alpha01/shared/src/commonMain/kotlin/com/moriafly/salt/ui/sample/ui/screen/PopupMenuScreen.kt#L200)。
+右键、长按和带图标与无图标的菜单项混排可参考 SaltUI Sample 的 [TrackContextMenuExample](https://github.com/Moriafly/SaltUI/blob/3cb7cbfcec37f906698afb1221b91c78dac33e0f/shared/src/commonMain/kotlin/com/moriafly/salt/ui/sample/ui/screen/PopupMenuScreen.kt#L199)。
 
 ### 搜索菜单 {#search}
 
@@ -308,7 +311,7 @@ fun CacheDetails(
 
 ## 背景采样与桌面材质 {#backdrop}
 
-在普通页面，用一层 `PopupMenuBackdrop` 包住要采样的窗口内容或局部区域。范围内的玻璃和模糊菜单共享该采样源，嵌套时使用最近一层。可用 `PopupMenuBackdrop(enabled = false)` 关闭该范围的采样。缺少可用采样源时，菜单使用 `containerColor`。下面的窗口内容把要采样的 Compose 背景放在包裹层内部。
+在普通页面，用一层 `PopupMenuBackdrop` 包住要采样的窗口内容或局部区域。玻璃和模糊菜单使用最近一层包裹的采样源。`PopupMenuBackdrop(enabled = false)` 会停止该范围的采样。缺少可用采样源时，菜单使用 `containerColor`。下面的窗口内容把要采样的 Compose 背景放在包裹层内部。
 
 ```kotlin
 import androidx.compose.foundation.background

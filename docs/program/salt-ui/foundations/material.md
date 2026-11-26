@@ -6,13 +6,11 @@ Material 让页面或面板采样背景，再绘制模糊、染色与噪点效�
 
 如果需要给按钮或悬浮控件添加玻璃折射与交互效果，参阅 [Glass 玻璃效果](/program/salt-ui/foundations/glass)。Glass 使用独立的背景源。
 
-::: info 版本范围
-本文按当前开发实现编写。`MaterialSourceMode` 是新增 API；如果依赖版本尚未提供 `mode` 参数，需要使用包含该 API 的版本。已有版本的基础材质仍可通过 `MaterialSource` 和两个材质 Modifier 接入。
-:::
+给弹出菜单接入玻璃或模糊背景时，使用独立的 [PopupMenuBackdrop](/program/salt-ui/components/popup-menu#backdrop)。
 
 ## 完整示例 {#quick-start}
 
-下面是一个背景壁纸、主材质区域和次级材质面板组成的页面。`wallpaperKey` 由调用方提供，在壁纸像素变化时更新。
+下面的页面先绘制壁纸，再绘制应用主材质的正文和应用次级材质的面板。调用方提供壁纸 `Painter`。
 
 ```kotlin
 import androidx.compose.foundation.Image
@@ -36,7 +34,6 @@ import com.moriafly.salt.ui.Text
 import com.moriafly.salt.ui.UnstableSaltUiApi
 import com.moriafly.salt.ui.innerPadding
 import com.moriafly.salt.ui.material.MaterialSource
-import com.moriafly.salt.ui.material.MaterialSourceMode
 import com.moriafly.salt.ui.material.MaterialType
 import com.moriafly.salt.ui.material.material
 import com.moriafly.salt.ui.material.subMaterial
@@ -45,7 +42,6 @@ import com.moriafly.salt.ui.material.subMaterial
 @Composable
 fun WallpaperPage(
     wallpaper: Painter,
-    wallpaperKey: Any,
     modifier: Modifier = Modifier
 ) {
     var clicks by rememberSaveable { mutableIntStateOf(0) }
@@ -58,8 +54,7 @@ fun WallpaperPage(
         ) {
             MaterialSource(
                 modifier = Modifier.fillMaxSize(),
-                materialSelf = false,
-                mode = MaterialSourceMode.Static(key = wallpaperKey)
+                materialSelf = false
             ) {
                 Image(
                     painter = wallpaper,
@@ -95,7 +90,7 @@ fun WallpaperPage(
 }
 ```
 
-这个例子显式关闭了 `materialSelf`，再由前景容器绘制主材质。这样壁纸、材质与交互内容各自的职责比较清楚。按钮计数不属于背景源，点击不会要求壁纸重新烘焙。
+这个例子显式关闭了 `materialSelf`，再由前景容器绘制主材质。按钮计数是前景状态，更新计数只改变按钮文字。
 
 ## 选择材质 {#types}
 
@@ -166,51 +161,6 @@ ScreenCard(
 
 这类容器的 `color` 作为没有材质作用域时的背景色。传入 `Color.Unspecified` 会省略容器自身的材质与背景；描边等其他行为由对应组件参数控制。布局与分区见[构建页面](/program/salt-ui/screen)。
 
-## 动态源与静态源 {#source-mode}
-
-`MaterialSourceMode` 描述背景内容是否变化，不控制前景组件是否重组，也不冻结背景 Composable。
-
-| 模式 | 适用内容 | 行为 |
-| --- | --- | --- |
-| `Dynamic` | 视频、动画、持续变化的背景 | 默认模式，按动态绘制路径采样 |
-| `Static(key)` | 壁纸、已经加载完成且不再变化的图片或渐变 | 允许缓存材质结果，依赖变化时重新生成 |
-
-```kotlin
-MaterialSource(
-    modifier = Modifier.fillMaxSize(),
-    materialSelf = false,
-    mode = MaterialSourceMode.Dynamic
-) {
-    // 视频或动画背景。
-}
-```
-
-静态模式支持 `BlurryGlass`、`Acrylic`、`Mica` 和 `Premium`，不限于 Mica。选择 Static 是允许缓存的声明，不保证任何布局都使用缓存。
-
-### 如何选择 key {#key}
-
-`Static.key` 是必填、非空的 `Any`，通过 `equals` 比较。使用不可变且相等性稳定的值；同样的背景保持同样的 key，背景像素需要更新时才更换。
-
-| 背景变化 | key 的处理 |
-| --- | --- |
-| 前景按钮点击、计数或列表滚动 | 源像素未变时，不必更换 |
-| 切换壁纸文件或图片内容版本 | 使用新的内容版本 |
-| 同一 URL 的图片从占位图加载为最终图片 | 完成加载时更新版本，或加载期间使用 Dynamic |
-| 背景颜色、裁剪方式或背景内容中的业务状态变化 | 如果改变源像素，需要更新 |
-| 完全固定的背景，没有外部变化 | 可以使用 `Unit` |
-
-```kotlin
-val sourceMode = if (wallpaperReady) {
-    MaterialSourceMode.Static(key = wallpaperVersion)
-} else {
-    MaterialSourceMode.Dynamic
-}
-```
-
-这里的 `wallpaperReady` 和 `wallpaperVersion` 由图片加载状态提供。只用 URL 作为 key，无法表达同一 URL 从占位图到最终图片的变化。不要在每次重组时生成随机 key 或当前时间，那会持续使缓存失效。
-
-源尺寸、密度、布局方向、主题明暗和材质样式等渲染依赖由内部跟踪；业务引起的源像素变化仍由调用方通过 key 表达。相等的 `Static(key)` 值不会仅因重新创建对象而使内容缓存失效。
-
 ## 主题与作用域 {#scope}
 
 每次调用 `SaltTheme` 都创建自己的材质作用域。背景源和消费者必须处在同一个作用域，内层 `SaltTheme` 不会自动沿用外层注册的背景源。不要给每张卡片单独套一层 `SaltTheme`，再期望它采样外层壁纸。
@@ -234,52 +184,27 @@ DisableMaterial {
 }
 ```
 
-`MaterialType.None` 或 `DisableMaterial` 下，材质 Modifier 绘制 `fallback`，默认 `Color.Unspecified` 不提供背景。缓存不适用或读回失败时，组件回到动态材质管线，并不是改为绘制 `fallback`。缺少背景源也不等同于关闭材质，接入时应先检查源的作用域和布局。
-
-## 缓存条件与成本 {#cache}
-
-当前缓存适用于同一主题作用域内只有一个源、消费者完全位于源范围内、相对变换只有平移的情况。多个源、消费者越界、相对缩放或旋转、继承自定义 `LocalHazeBlurStyle` 时使用动态管线。内存预算不足、平台读回不支持或分配失败时也保留动态效果。
-
-初始帧使用动态绘制。尺寸稳定经过两帧加 80 ms 后才开始准备烘焙；这不是缓存必定在 80 ms 内完成的承诺。切换 key、环境或尺寸后会重新生成；同一样式的消费者共享一份结果，不同样式可能分别占用缓存。
-
-### 内存 {#memory}
-
-当前实现以源宽、高各一半的尺寸存储 ARGB 位图，保留透明度和颜色精度，再缩放绘制。因此静态结果和动态渲染的目标风格一致，但不承诺逐像素完全相同。
-
-| 原始源尺寸（物理像素） | 缓存尺寸 | 每份样式位图 | 两份样式位图 |
-| --- | --- | --- | --- |
-| 1080 × 2280 | 540 × 1140 | 约 2.35 MiB | 约 4.70 MiB |
-| 1440 × 3040 | 720 × 1520 | 约 4.17 MiB | 约 8.35 MiB |
-
-位图成本约为 `缓存宽 × 缓存高 × 4 字节`。主、次背景若使用不同样式，可能各占一份；同样式的多个面板则共享。每个源最多预留 16 MiB 位图预算，预算不包括临时捕获资源、GPU 纹理和驱动副本，也不等于进程总内存上限。
-
-动态绘制已有的显示结果不等于可复用的静态缓存。静态模式额外保留处理后的背景像素，以减少后续模糊计算。所有消费者离开后，当前实现最多保留一份已完成且暂时不用的位图供再次进入使用；失效或需要容纳其他样式时可淘汰它。释放引用也不代表进程内存指标立即下降。
-
-### 性能 {#performance}
-
-缓存烘焙覆盖整个源，而不是只覆盖小面板。大面积或共享材质可以减少重复效果计算；只有一个小面板时，整张源的烘焙和额外内存未必值得。优先保持默认 Dynamic，再针对目标页面测量决定。
-
-不要把单个模拟器的 GPU 耗时当作所有设备的帧率提升。评估时同时比较稳定阶段的帧耗时、烘焙期间最长帧、缓存完成时间、位图分配和进程内存。SaltUI 源码仓库提供 Android 12+ 的测量脚本：
-
-```powershell
-./scripts/benchmark-material-cache.ps1 -Device <adb-device-serial>
-```
-
-报告生成在源码仓库的 `androidApp/build/reports/material-cache-performance` 下，包含动态与静态的重复对照。使用方法和统计范围见[源码 README 的静态材质说明](https://github.com/Moriafly/SaltUI#static-material-backgrounds)。
+`MaterialType.None` 或 `DisableMaterial` 下，材质 Modifier 绘制 `fallback`，默认 `Color.Unspecified` 不提供背景。采样内容为空时，先检查源的作用域和布局。需要纯色时，明确禁用材质并传入 `fallback`。
 
 ## 自定义 Haze 样式 {#haze-styles}
 
-`SaltHazeStyles` 提供 `blurryGlass`、`acrylic`、`mica`、`premium`，按 `MaterialLayer` 和明暗模式返回预设 `HazeBlurStyle`。可以配合自己管理的 Haze 背景源使用；这样使用预设不等于接入了 `MaterialSource` 的缓存管理。
+`SaltHazeStyles` 提供 `blurryGlass`、`acrylic`、`mica`、`premium`，按 `MaterialLayer` 和明暗模式返回预设 `HazeBlurStyle`。这些预设也可用于应用自行管理的 Haze 背景源。
+
+<span id="source-mode"></span>
+<span id="key"></span>
+<span id="cache"></span>
+<span id="memory"></span>
+<span id="performance"></span>
 
 ## 常见问题 {#faq}
+
+当前主线使用 Haze 管线采样背景。旧文档中的静态缓存来自独立实验分支。
 
 | 现象 | 检查方向 |
 | --- | --- |
 | 没有效果或没有预期的壁纸 | 确认类型不为 None、源有尺寸、源实际绘制了内容，且与消费者在同一 SaltTheme 中 |
-| 前景清晰但背景变更后材质仍旧 | 检查 Static.key 是否表达了新的源像素，包括异步图片加载完成 |
-| Static 后仍然使用动态效果 | 检查多源、越界、相对变换、自定义 Haze 样式、预算和读回条件 |
 | 整页材质过重 | 检查 materialSelf 是否与前景 material() 重复叠加 |
 | 卡片重复叠加效果 | Card、RoundedColumn、ScreenCard 已提供次级材质，省略额外 subMaterial() |
 | 只有局部材质想深色，但文字不协调 | 在主题层统一明暗配置，而不是只改材质 Modifier 的 isDarkTheme |
 
-实际体验可在 Sample 中进入「Material → Material cache test」，切换类型、动态 / 静态、面板布局和背景版本。Sample 是交互与视觉检查入口，性能结论仍以独立测量为准。
+在 Sample 首页进入 **Theme and material** 可切换主题内的材质类型。接口见 [Material 源码](https://github.com/Moriafly/SaltUI/blob/3cb7cbfcec37f906698afb1221b91c78dac33e0f/ui2/src/commonMain/kotlin/com/moriafly/salt/ui/material/Material.kt)。

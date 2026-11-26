@@ -30,7 +30,7 @@ UI 模块提供 `WindowInsets.safeMain`、`safeMainIgnoringVisibility` 和 `safe
 
 | API | 用途 |
 | --- | --- |
-| `AlphaIndication` | 默认透明度交互反馈，可通过 SaltConfigs 配置 |
+| `AlphaIndication` | 可选的透明度交互反馈。`SaltConfigs.default()` 默认使用涟漪反馈 |
 | Clickable 相关扩展 | 与库内反馈和交互约定配合的点击处理 |
 | `Edge` | 表达边缘方向，例如按边缘配置越界滚动 |
 | `SaltPalette` | 预置颜色；业务组件优先读取 SaltTheme 的语义颜色 |

@@ -41,7 +41,7 @@ SaltTheme(
 }
 ```
 
-在组合中读取 `SaltTheme.configs.isDarkTheme`。默认交互反馈为 `AlphaIndication`；如果项目已经使用其他 `Indication`，可通过 `SaltConfigs.default(indication = ...)` 传入。
+在组合中读取 `SaltTheme.configs.isDarkTheme`。`SaltConfigs.default()` 使用涟漪反馈。项目可以通过 `SaltConfigs.default(indication = ...)` 传入其他反馈。
 
 嵌套主题适合隔离预览或独立的界面区域。使用材质时，每次 `SaltTheme` 调用都会拥有独立的背景源作用域；只想调整局部明暗且保持现有材质源时，可使用标记为非稳定 API 的 `ChangeSaltThemeIsDark(isDarkTheme = ...) { ... }`。作用域规则见[材质](/program/salt-ui/foundations/material#scope)。
 

@@ -2,13 +2,12 @@
 
 Glass 为按钮和悬浮控件绘制带折射、模糊和交互反馈的表面。先用 `glassSource` 标记需要采样的内容，再给前景控件添加 `glass`；两者通过同一个 `GlassSource` 关联。
 
-**SaltUI 会自动裁切玻璃下方显示的原图，同时保留完整内容供玻璃采样。** 列表文字或壁纸经过玻璃时，不需要为每个表面手动挖洞；裁切还会跟随表面的形状和按压动画。适用范围与回退行为见[自动裁切和边缘处理](#automatic-cutout)。
+下图截自 SaltUI 桌面窗口。四个按钮使用默认文字样式和尺寸，并沿同一条背景分界线排列。
 
-Glass 与[材质](/program/salt-ui/foundations/material)分别管理背景源。`MaterialSource` 不会自动成为 Glass 的采样源，反之亦然。Glass API 位于 `com.moriafly.salt.ui.material`，需要 `@OptIn(UnstableSaltUiApi::class)`。
+<img class="salt-ui-preview salt-ui-preview-light" src="/salt-ui/glass-effects-desktop-light.png" alt="同一背景下 Solid、Blur、Regular 和 Transparent 四种玻璃按钮的对比" width="704" height="176" loading="lazy">
+<img class="salt-ui-preview salt-ui-preview-dark" src="/salt-ui/glass-effects-desktop-dark.png" alt="同一背景下 Solid、Blur、Regular 和 Transparent 四种玻璃按钮的对比" width="704" height="176" loading="lazy">
 
-::: info 版本范围
-本文以 SaltUI 的 Glass 开发分支为准。相关 API 尚未包含在 3.0.0 发布版中；请使用包含这些 API 的版本，并在升级时核对非稳定 API 的变更。
-:::
+Glass API 位于 `com.moriafly.salt.ui.material`，需要 `@OptIn(UnstableSaltUiApi::class)`。页面[材质](/program/salt-ui/foundations/material)和[弹出菜单](/program/salt-ui/components/popup-menu#backdrop)分别使用各自的背景源。本文截图和示例按 `3.1.0-alpha02` 源码核对。
 
 ## 快速开始 {#quick-start}
 
@@ -138,7 +137,7 @@ SaltUI 在 Haze 的采样之上处理玻璃与原始背景的叠放：
 
 当前实现的重叠量约为 **2.5 个根坐标像素**，不是 dp；遇到缩放时会换算到源的坐标。这个值属于内部边缘处理，并非公开的可配置参数。裁切代码没有显式要求 `CompositingStrategy.Offscreen`，但玻璃、模糊和图形后端仍可能使用额外图层或缓存，不能据此认为整条渲染路径没有离屏开销。
 
-具体实现见 [Glass 源码中的源裁切](https://github.com/Moriafly/SaltUI/blob/35c537388/ui2/src/commonMain/kotlin/com/moriafly/salt/ui/material/Glass.kt#L208)。
+具体实现见 [Glass 源码中的源裁切](https://github.com/Moriafly/SaltUI/blob/3cb7cbfcec37f906698afb1221b91c78dac33e0f/ui2/src/commonMain/kotlin/com/moriafly/salt/ui/material/Glass.kt)。
 
 ### 适用范围 {#cutout-limits}
 
@@ -224,7 +223,7 @@ Modifier.glass(
 - `Regular` 和 `Transparent` 在 Android 13 以下使用回退绘制，表现与完整折射效果不同；透明玻璃在此回退路径下保留原始源内容可见。
 - 其他平台和设备的效果取决于 Haze、图形后端及硬件能力。应在目标设备上检查画面与性能，不假设所有平台逐像素一致。
 
-动态背景、多个大面积玻璃表面和持续变化的采样内容都可能增加绘制成本。先按实际页面使用默认设置，再测量目标设备的帧耗时和资源使用；如果只需要半透明底色，可选择不采样的 `Solid`。Glass 不使用 `MaterialSourceMode.Static` 的材质缓存。
+动态背景、多个大面积玻璃表面和持续变化的采样内容都可能增加绘制成本。先按实际页面使用默认设置，再测量目标设备的帧耗时和资源使用；如果只需要半透明底色，可选择不采样的 `Solid`。Glass 使用独立于页面 Material 的采样和绘制管线。
 
 ## 常见问题 {#faq}
 
@@ -237,4 +236,4 @@ Modifier.glass(
 | 没有壁纸时颜色与另一种材质不同 | Glass 与 Material 使用不同样式和来源；检查当前 `GlassEffect` 与回退路径 |
 | 切换背景后采样内容不对 | 检查源节点的绘制层级和挂载顺序，并确认需要采样的内容实际在源中 |
 
-可运行的效果对比见 [Glass 示例源码](https://github.com/Moriafly/SaltUI/blob/35c537388/shared/src/commonMain/kotlin/com/moriafly/salt/ui/sample/ui/screen/GlassScreen.kt)。
+可运行的效果对比见 [Glass 示例源码](https://github.com/Moriafly/SaltUI/blob/3cb7cbfcec37f906698afb1221b91c78dac33e0f/shared/src/commonMain/kotlin/com/moriafly/salt/ui/sample/ui/screen/GlassScreen.kt)。
