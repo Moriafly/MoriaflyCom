@@ -16,6 +16,11 @@ hero:
       link: /standards/README
 
 features:
+  - icon:
+      src: /saltaudioanalyzer/icon.png
+    title: 椒盐音频分析 Salt Audio Analyzer
+    details: 免费 Android 音频工作台，支持语谱图、响度测量、音源对比和批量格式转换
+    link: /saltaudioanalyzer/
   - icon: 
       src: /spa.png
     title: 椒盐音乐 Salt Player
