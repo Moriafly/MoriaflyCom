@@ -3,6 +3,7 @@ import { withBase } from 'vitepress'
 
 const project = 'https://github.com/Moriafly/SaltAudioAnalyzerSource'
 const release = project + '/releases/latest'
+const googlePlay = 'https://play.google.com/store/apps/details?id=com.xuncorp.saltaudioanalyzer'
 const mark = withBase('/saltaudioanalyzer/icon.png')
 
 const features = [
@@ -120,9 +121,10 @@ const features = [
           <h1 id="hero-title">椒盐音频分析</h1>
           <p class="hero-description">免费的 Android 音频工作台，支持分析、编辑、转换、录制和对比音频。</p>
           <div class="actions">
-            <a class="button button-primary" :href="release">
-              免费下载 Android 版 <span class="arrow" aria-hidden="true"></span>
+            <a class="button button-primary" :href="googlePlay">
+              从 Google Play 下载 <span class="arrow" aria-hidden="true"></span>
             </a>
+            <a class="text-link" :href="release">从 GitHub 下载 APK <span class="arrow" aria-hidden="true"></span></a>
             <a class="text-link" href="#features">探索功能 <span class="arrow arrow-down" aria-hidden="true"></span></a>
           </div>
           <p class="platform">Android 7.0 及以上，64 位 ARM 设备</p>
@@ -187,11 +189,12 @@ const features = [
         <div class="shell download-inner">
           <div class="download-copy">
             <h2 id="download-title">下载椒盐音频分析</h2>
-            <p>适用于 Android 7.0 及以上版本的 64 位 ARM 设备。前往官方发布页，在下载资源（Assets）中选择 APK。</p>
+            <p>适用于 Android 7.0 及以上版本的 64 位 ARM 设备。也可在 GitHub 发布页的下载资源（Assets）中选择 APK。</p>
             <div class="actions">
-              <a class="button button-primary" :href="release">
-                免费下载 APK <span class="arrow" aria-hidden="true"></span>
+              <a class="button button-primary" :href="googlePlay">
+                从 Google Play 下载 <span class="arrow" aria-hidden="true"></span>
               </a>
+              <a class="text-link" :href="release">从 GitHub 下载 APK <span class="arrow" aria-hidden="true"></span></a>
               <a class="text-link" :href="project + '/releases'">查看更新日志 <span class="arrow" aria-hidden="true"></span></a>
             </div>
           </div>
