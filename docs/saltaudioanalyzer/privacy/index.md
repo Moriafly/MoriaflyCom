@@ -18,7 +18,7 @@ description: 椒盐音频分析如何处理本地文件、录音、在线元数�
 
 ## 在线查找曲目信息与封面
 
-您主动发起在线搜索时，应用会通过 HTTPS 向选定的元数据来源发送搜索框中的曲名和艺术家。搜索框可基于文件标签预填，您可以在发送前修改。内置来源为 MusicBrainz。查看在线封面时，应用向 Cover Art Archive 或封面托管方请求对应发行版本的图片。在线服务会收到网络连接所需的 IP 地址、客户端标识及请求参数，并可能依各自政策保存请求日志。
+您主动发起在线搜索时，应用会通过 HTTPS 向选定的元数据来源发送搜索框中的曲名和艺术家。应用会根据文件标签预填搜索字段。没有曲名标签时，曲名默认使用不带扩展名的文件名。您可以在发送前修改这些内容。内置来源为 MusicBrainz。查看在线封面时，应用向 Cover Art Archive 或封面托管方请求对应发行版本的图片。在线服务会收到网络连接所需的 IP 地址、客户端标识及请求参数，并可能依各自政策保存请求日志。
 
 如果您导入并选择运行第三方搜索插件，插件可以将曲名和艺术家查询发送至该插件声明的域名，并从这些域名获取候选结果和封面。导入时可以查看这些域名。您可以改用内置来源、手动编辑标签或移除插件。第三方收到的数据由各自的隐私政策约束。[MetaBrainz 隐私政策](https://metabrainz.org/privacy) [Internet Archive 隐私政策](https://archive.org/about/terms.php#privacy)
 
@@ -41,7 +41,7 @@ This policy applies to Salt Audio Analyzer (椒盐音频分析), an Android app 
 
 ### Online track and artwork lookups
 
-When you start an online search, the app sends the song title and artist in the search fields to the selected metadata provider over HTTPS. It can prefill the fields from file tags, and you can edit them before searching. MusicBrainz is the built-in provider. When previewing artwork, the app requests the corresponding release image from Cover Art Archive or the artwork host. Online services receive the IP address, client identification, and request parameters needed to respond. They may retain request logs under their own policies.
+When you start an online search, the app sends the song title and artist in the search fields to the selected metadata provider over HTTPS. The app prefills the fields from file tags. If there is no title tag, it uses the file name without its extension as the default title. You can edit the fields before searching. MusicBrainz is the built-in provider. When previewing artwork, the app requests the corresponding release image from Cover Art Archive or the artwork host. Online services receive the IP address, client identification, and request parameters needed to respond. They may retain request logs under their own policies.
 
 If you import and choose to run a third-party search plugin, it can send the title and artist query to the domains declared by the plugin and retrieve candidate results and artwork from those domains. The app displays these domains when you import a plugin. You can use the built-in provider, edit tags manually, or remove the plugin. Third-party processing is governed by the relevant provider's privacy policy. [MetaBrainz Privacy Policy](https://metabrainz.org/privacy) [Internet Archive Privacy Policy](https://archive.org/about/terms.php#privacy)
 
