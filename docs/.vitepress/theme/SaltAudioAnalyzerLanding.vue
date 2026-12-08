@@ -222,6 +222,7 @@ const features = [
           <a :href="withBase('/')">Moriafly 官网</a>
           <a :href="project">开发者文档</a>
           <a :href="project + '/issues'">反馈</a>
+          <a :href="withBase('/saltaudioanalyzer/privacy/')">隐私政策</a>
         </nav>
       </div>
     </footer>
