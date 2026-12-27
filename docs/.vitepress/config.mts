@@ -48,7 +48,8 @@ export default defineConfig({
     // https://vitepress.dev/reference/default-theme-config
     nav: [
       { text: '首页', link: '/' },
-      { text: '椒盐音频分析', link: '/saltaudioanalyzer/' }
+      { text: '椒盐音频分析', link: '/saltaudioanalyzer/' },
+      { text: '椒盐笔记', link: '/saltnote/' }
     ],
 
     socialLinks: [

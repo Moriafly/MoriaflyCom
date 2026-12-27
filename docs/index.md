@@ -59,8 +59,8 @@ features:
   - icon: 
       src: /salt-note.png
     title: 椒盐笔记 Salt Note
-    details: 椒盐笔记是一款纯文本 + Markdown 的笔记软件，也可以用于便签、日记、文稿撰写等
-    link: /program/salt-note
+    details: Android 纯文本与 Markdown 笔记，支持多层文件夹、本地与 WebDAV 备份
+    link: /saltnote/
   - icon: 
       src: /hearusy-spectrum.png
     title: Hearusy Spectrum
