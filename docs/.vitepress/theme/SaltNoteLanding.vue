@@ -11,7 +11,7 @@ const preview = ref(false)
   <div class="note">
     <header>
       <a class="brand" href="#overview">
-        <img :src="withBase('/salt-note.png')" width="36" height="36" alt="">
+        <img :src="withBase('/salt-note.png?v=g2')" width="36" height="36" alt="">
         Salt Note
       </a>
       <nav aria-label="椒盐笔记">

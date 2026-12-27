@@ -9,7 +9,7 @@ head:
       href: https://moriafly.com/saltnote/
   - - link
     - rel: icon
-      href: /salt-note.png
+      href: /salt-note.png?v=g2
   - - meta
     - property: og:type
       content: website
@@ -24,7 +24,7 @@ head:
       content: https://moriafly.com/saltnote/
   - - meta
     - property: og:image
-      content: https://moriafly.com/salt-note.png
+      content: https://moriafly.com/salt-note.png?v=g2
 ---
 
 <script setup>

@@ -17,6 +17,12 @@ hero:
 
 features:
   - icon:
+      src: /salt-note.png?v=g2
+      alt: 椒盐笔记
+    title: 椒盐笔记 Salt Note
+    details: 在 Android 上离线写便签、日记和长文，支持 Markdown 预览与 WebDAV 备份
+    link: /saltnote/
+  - icon:
       src: /saltaudioanalyzer/icon.png
     title: 椒盐音频分析 Salt Audio Analyzer
     details: 免费 Android 音频工作台，支持语谱图、响度测量、音源对比和批量格式转换
@@ -56,11 +62,6 @@ features:
     title: 心事卷轴
     details: 记录心情
     link: /program/emoscroll
-  - icon: 
-      src: /salt-note.png
-    title: 椒盐笔记 Salt Note
-    details: Android 纯文本与 Markdown 笔记，支持多层文件夹、本地与 WebDAV 备份
-    link: /saltnote/
   - icon: 
       src: /hearusy-spectrum.png
     title: Hearusy Spectrum
